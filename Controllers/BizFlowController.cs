@@ -3,7 +3,7 @@ using BizFlow.Abstractions.Model;
 //using BizFlow.Core.Contracts.Storage;
 using BizFlow.Core.Internal.Features.AddPipeline;
 using BizFlow.Core.Internal.Features.CancelPipeline;
-using BizFlow.Core.Internal.Features.DeletePipeline;
+//using BizFlow.Core.Internal.Features.DeletePipeline;
 using BizFlow.Core.Internal.Features.StartNowPipeline;
 using BizFlow.Core.Internal.Features.StatusPipeline;
 using BizFlow.Core.Model;
@@ -267,5 +267,12 @@ namespace ClientBizFlow_attemp_1.Controllers
         }
 
         // DEBUG >
+    }
+
+    public class PagedResponse<T>
+    {
+        public IReadOnlyCollection<T> Data { get; set; }
+        public int PageNumber { get; set; }
+        public int PageSize { get; set; }
     }
 }
