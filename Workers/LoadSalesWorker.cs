@@ -1,6 +1,5 @@
 ﻿using BizFlow.Abstractions;
 using BizFlow.Abstractions.Model;
-using BizFlow.Core.Model;
 using Bogus;
 using ClientBizFlow_attemp_1.Database;
 using ClientBizFlow_attemp_1.Database.Entities.Common;

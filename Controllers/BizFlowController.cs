@@ -1,12 +1,11 @@
 ﻿using BizFlow.Abstractions;
+using BizFlow.Abstractions.Features.AddPipeline;
 using BizFlow.Abstractions.Model;
 //using BizFlow.Core.Contracts.Storage;
-using BizFlow.Core.Internal.Features.AddPipeline;
 using BizFlow.Core.Internal.Features.CancelPipeline;
 //using BizFlow.Core.Internal.Features.DeletePipeline;
 using BizFlow.Core.Internal.Features.StartNowPipeline;
 using BizFlow.Core.Internal.Features.StatusPipeline;
-using BizFlow.Core.Model;
 using BizFlow.Infrastructure.Abstractions.Storage;
 using BizFlow.Schedules.Interval;
 using Microsoft.AspNetCore.Http;
@@ -24,7 +23,7 @@ namespace ClientBizFlow_attemp_1.Controllers
         /// Добавление нового пайплайна
         /// </summary>
         /// <returns>Результат выполнения операции</returns>
-        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(BizFlowChangingResult))]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(BizFlowCommandResult))]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [Consumes("application/json")]
@@ -104,7 +103,7 @@ namespace ClientBizFlow_attemp_1.Controllers
         /// Немедленный запуск пайплайна
         /// </summary>
         /// <returns>Результат выполнения операции</returns>
-        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(BizFlowChangingResult))]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(BizFlowCommandResult))]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [Consumes("application/json")]
@@ -146,7 +145,7 @@ namespace ClientBizFlow_attemp_1.Controllers
         /// Отправка запроса для завершения пайплайна
         /// </summary>
         /// <returns>Результат операции</returns>
-        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(BizFlowChangingResult))]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(BizFlowCommandResult))]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [Consumes("application/json")]
@@ -167,7 +166,7 @@ namespace ClientBizFlow_attemp_1.Controllers
         /// Закрыть запрос на завершение пайплайна
         /// </summary>
         /// <returns>Результат операции</returns>
-        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(BizFlowChangingResult))]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(BizFlowCommandResult))]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [Consumes("application/json")]
@@ -254,7 +253,7 @@ namespace ClientBizFlow_attemp_1.Controllers
         /// Отладка механизма удаления пайплайна
         /// </summary>
         /// <returns>Результат выполнения операции</returns>
-        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(BizFlowChangingResult))]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(BizFlowCommandResult))]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [Consumes("application/json")]
