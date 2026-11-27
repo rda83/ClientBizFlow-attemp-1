@@ -84,7 +84,7 @@ namespace ClientBizFlow_attemp_1
             // Регистрация воркеров (должно быть частью AddBizFlowScheduler):
             builder.Services.AddBizFlowWorkers(typeof(Program).Assembly);
             builder.Services.AddExecutionJournalLogger();
-            builder.Services.AddBizFlowScheduler((opt) => opt.EnableExecutionJournal = true);
+            builder.Services.AddBizFlowScheduler();
 
             //services.AddHostedService<JobBootstrapper>();
             // Регистрация пайплайнов:
