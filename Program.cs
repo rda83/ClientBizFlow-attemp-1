@@ -83,7 +83,7 @@ namespace ClientBizFlow_attemp_1
 
             // Регистрация воркеров (должно быть частью AddBizFlowScheduler):
             builder.Services.AddBizFlowWorkers(typeof(Program).Assembly);
-            builder.Services.AddExecutionJournalLogger();
+            //builder.Services.AddExecutionJournalLogger();
             builder.Services.AddBizFlowScheduler();
 
             //services.AddHostedService<JobBootstrapper>();
@@ -106,19 +106,19 @@ namespace ClientBizFlow_attemp_1
 
 
                     var pipelineRegistry = services.GetRequiredService<IPipelineRegistry>();
-                    //pipelineRegistry.Create(new BizFlow.Abstractions.Model.Pipeline()
-                    //{
-                    //    Name = "test",
-                    //    Schedule = new IntervalSchedule(TimeSpan.FromSeconds(15)),
-                    //    PipelineItems = new List<BizFlow.Abstractions.Model.PipelineItem>()
-                    //    {
-                    //        new BizFlow.Abstractions.Model.PipelineItem()
-                    //        {
-                    //            TypeOperationId = "print-message",
-                    //            Description = "Распечатка сообщения.",
-                    //        }
-                    //    }
-                    //});
+                    pipelineRegistry.Create(new BizFlow.Abstractions.Model.Pipeline()
+                    {
+                        Name = "test",
+                        Schedule = new IntervalSchedule(TimeSpan.FromSeconds(15)),
+                        PipelineItems = new List<BizFlow.Abstractions.Model.PipelineItem>()
+                        {
+                            new BizFlow.Abstractions.Model.PipelineItem()
+                            {
+                                TypeOperationId = "print-message",
+                                Description = "Распечатка сообщения.",
+                            }
+                        }
+                    });
 
                     //pipelineRegistry.Create(new BizFlow.Abstractions.Model.Pipeline()
                     //{
